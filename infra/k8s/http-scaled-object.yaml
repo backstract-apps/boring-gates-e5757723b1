@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: boring-gates-e5757723b1-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-8afc09-coll-ff0660400d974d25b4fe5c217ec3604a/ # e.g. /infallible-naveen-... boring-gates-e5757723b1/
+  scaleTargetRef:
+    name: boring-gates-e5757723b1-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: boring-gates-e5757723b1-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
